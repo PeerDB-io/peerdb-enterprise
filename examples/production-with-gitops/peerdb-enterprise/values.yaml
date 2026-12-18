@@ -12,8 +12,6 @@ peerdb:
     deploy:
       enabled: true
   peerdb:
-    credentials:
-      password: redacted
     version: stable-v0.12.2
   flowWorker:
     replicaCount: 2

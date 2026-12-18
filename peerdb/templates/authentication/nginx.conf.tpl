@@ -33,23 +33,4 @@ http {
 
 }
 
-stream {
-    log_format basic '$remote_addr [$time_local] '
-                     '$protocol $status $bytes_sent $bytes_received '
-                     '$session_time';
-    access_log /dev/stdout basic;
-    error_log /dev/stdout;
-    server {
-        listen {{ .Values.peerdb.service.port }};
-        proxy_pass "{{- include "authentication.peerdb.service.fqdn-with-port" . -}}";
-       # TODO take a look at TCP healthcheck
-{{/*        location = {{ .Values.authentication.healthcheck.path }} {*/}}
-{{/*            access_log off;*/}}
-{{/*            add_header 'Content-Type' 'application/json';*/}}
-{{/*            return 200 '{"status":"UP"}';*/}}
-{{/*        }*/}}
-    }
-
-}
-
 {{- end -}}

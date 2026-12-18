@@ -354,83 +354,9 @@ peerdbUI:
   # -- Image tag to use for PeerDB UI. To use a release version prefix with `stable-` e.g. `stable-v0.30.6`. If not present, it will fall back to the `peerdb.version` value.
   version: ~
 peerdb:
-  enabled: true
-  extraEnv: []
-  # -- TCP probe host. Leave empty to probe the Pod IP, including IPv6 Pod IPs.
-  tcpSocketProbeHost: ""
-  lowCost: true
-  pods:
-    nodeSelector: {}
-    tolerations: []
-    # -- Priority class name for peerdb-server pods
-    priorityClassName: ""
-    # -- peerdb pod affinity, the default is to schedule peerdb pods on different nodes than other peerdb pods for High Availability
-    affinity:
-      podAntiAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            podAffinityTerm:
-              labelSelector:
-                matchExpressions:
-                  - key: app
-                    operator: In
-                    values:
-                      - peerdb-server
-              topologyKey: topology.kubernetes.io/zone
-    # -- peerdb-server topology spread constraints. See https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
-    topologySpreadConstraints: []
-    # -- annotations that will be applied to the peerdb-server pods, NOT the deployment
-    annotations: {}
-    # -- labels that will be applied to the peerdb-server pods, NOT the deployment
-    labels: {}
-  deployment:
-    # -- labels that will be applied to the peerdb-server deployment, NOT the pods
-    labels: {}
-    # -- annotations that will be applied to the peerdb-server deployment, NOT the pods
-    annotations: {}
-  replicaCount: 4
-  # -- peerdb-server PodDisruptionBudget. Set `pdb.enabled: true` to render. `minAvailable` takes precedence over `maxUnavailable` when both are set.
-  pdb:
-    enabled: false
-    minAvailable: 50%
-    # maxUnavailable: 1
-  # -- peerdb-server Prometheus Operator PodMonitor. Requires the `monitoring.coreos.com/v1` CRDs.
-  podMonitor:
-    enabled: false
-    # -- Extra labels on the PodMonitor (commonly used to match a Prometheus Operator's PodMonitor selector).
-    labels: {}
-    # -- Namespace selector passed through to the PodMonitor spec.
-    namespaceSelector: {}
-    # -- Endpoints to scrape. See https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.PodMetricsEndpoint
-    podMetricsEndpoints: []
   # -- This version is overridden by .env file if the install_peerdb.sh script is being used
   # In that case, either update the .env file or override it via values.customer.yaml when installing
   version: stable-v0.37.19
-  image:
-    repository: ghcr.io/peerdb-io/peerdb-server
-    pullPolicy: Always
-  service:
-    enabled: true
-    name: peerdb-server
-    port: 9900
-    targetPort: 9900
-    type: ClusterIP
-    annotations: {}
-  env:
-    logDir: "/var/log/peerdb"
-  credentials:
-    password: "peerdb"
-    # -- Use this existing secret for PeerDB Server Password. Must have `SERVER_PEERDB_PASSWORD` key.
-    passwordExistingSecret: ''
-  resources:
-    requests:
-      cpu: 0.1
-      memory: 128Mi
-      ephemeral-storage: 4Gi
-    limits:
-      cpu: 0.5
-      memory: 256Mi
-      ephemeral-storage: 4Gi
 authentication:
   enabled: false
   replicaCount: 4

@@ -1,6 +1,6 @@
 # peerdb
 
-![Version: 0.9.22](https://img.shields.io/badge/Version-0.9.22-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.37.19](https://img.shields.io/badge/AppVersion-v0.37.19-informational?style=flat-square)
+![Version: 0.10.0](https://img.shields.io/badge/Version-0.10.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.37.19](https://img.shields.io/badge/AppVersion-v0.37.19-informational?style=flat-square)
 
 Install PeerDB along with Temporal.
 
@@ -178,42 +178,6 @@ Install PeerDB along with Temporal.
 | global.peerdb.lowCost.priorityClassName | string | `""` | Priority class name to be applied to all lowCost=true peerdb components (can be overridden per component) |
 | global.peerdb.lowCost.tolerations | list | `[]` | Tolerations that will be applied to all the lowCost=true peerdb components additively |
 | global.peerdb.lowCost.topologySpreadConstraints | list | `[]` | Topology spread constraints that will be applied to all the lowCost=true peerdb components additively |
-| peerdb.credentials.password | string | `"peerdb"` |  |
-| peerdb.credentials.passwordExistingSecret | string | `""` | Use this existing secret for PeerDB Server Password. Must have `SERVER_PEERDB_PASSWORD` key. |
-| peerdb.deployment.annotations | object | `{}` | annotations that will be applied to the peerdb-server deployment, NOT the pods |
-| peerdb.deployment.labels | object | `{}` | labels that will be applied to the peerdb-server deployment, NOT the pods |
-| peerdb.enabled | bool | `true` |  |
-| peerdb.env.logDir | string | `"/var/log/peerdb"` |  |
-| peerdb.extraEnv | list | `[]` |  |
-| peerdb.image.pullPolicy | string | `"Always"` |  |
-| peerdb.image.repository | string | `"ghcr.io/peerdb-io/peerdb-server"` |  |
-| peerdb.lowCost | bool | `true` |  |
-| peerdb.pdb | object | `{"enabled":false,"minAvailable":"50%"}` | peerdb-server PodDisruptionBudget. Set `pdb.enabled: true` to render. `minAvailable` takes precedence over `maxUnavailable` when both are set. |
-| peerdb.podMonitor | object | `{"enabled":false,"labels":{},"namespaceSelector":{},"podMetricsEndpoints":[]}` | peerdb-server Prometheus Operator PodMonitor. Requires the `monitoring.coreos.com/v1` CRDs. |
-| peerdb.podMonitor.labels | object | `{}` | Extra labels on the PodMonitor (commonly used to match a Prometheus Operator's PodMonitor selector). |
-| peerdb.podMonitor.namespaceSelector | object | `{}` | Namespace selector passed through to the PodMonitor spec. |
-| peerdb.podMonitor.podMetricsEndpoints | list | `[]` | Endpoints to scrape. See https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.PodMetricsEndpoint |
-| peerdb.pods.affinity | object | `{"podAntiAffinity":{"preferredDuringSchedulingIgnoredDuringExecution":[{"podAffinityTerm":{"labelSelector":{"matchExpressions":[{"key":"app","operator":"In","values":["peerdb-server"]}]},"topologyKey":"topology.kubernetes.io/zone"},"weight":100}]}}` | peerdb pod affinity, the default is to schedule peerdb pods on different nodes than other peerdb pods for High Availability |
-| peerdb.pods.annotations | object | `{}` | annotations that will be applied to the peerdb-server pods, NOT the deployment |
-| peerdb.pods.labels | object | `{}` | labels that will be applied to the peerdb-server pods, NOT the deployment |
-| peerdb.pods.nodeSelector | object | `{}` |  |
-| peerdb.pods.priorityClassName | string | `""` | Priority class name for peerdb-server pods |
-| peerdb.pods.tolerations | list | `[]` |  |
-| peerdb.pods.topologySpreadConstraints | list | `[]` | peerdb-server topology spread constraints. See https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/ |
-| peerdb.replicaCount | int | `4` |  |
-| peerdb.resources.limits.cpu | float | `0.5` |  |
-| peerdb.resources.limits.ephemeral-storage | string | `"4Gi"` |  |
-| peerdb.resources.limits.memory | string | `"256Mi"` |  |
-| peerdb.resources.requests.cpu | float | `0.1` |  |
-| peerdb.resources.requests.ephemeral-storage | string | `"4Gi"` |  |
-| peerdb.resources.requests.memory | string | `"128Mi"` |  |
-| peerdb.service.annotations | object | `{}` |  |
-| peerdb.service.enabled | bool | `true` |  |
-| peerdb.service.name | string | `"peerdb-server"` |  |
-| peerdb.service.port | int | `9900` |  |
-| peerdb.service.targetPort | int | `9900` |  |
-| peerdb.service.type | string | `"ClusterIP"` |  |
-| peerdb.tcpSocketProbeHost | string | `""` | TCP probe host. Leave empty to probe the Pod IP, including IPv6 Pod IPs. |
 | peerdb.version | string | `"stable-v0.37.19"` | This version is overridden by .env file if the install_peerdb.sh script is being used In that case, either update the .env file or override it via values.customer.yaml when installing |
 | peerdbUI.credentials.nexauthExistingSecret | string | `""` | Use this existing secret for nexauth_secret. Must have `UI_NEXTAUTH_SECRET` key. |
 | peerdbUI.credentials.nexauth_secret | string | `""` |  |
@@ -360,4 +324,4 @@ Install PeerDB along with Temporal.
 | temporal.tlsServerName | string | `""` |  |
 
 ----------------------------------------------
-Autogenerated from chart metadata using [helm-docs v1.15.1](https://github.com/norwoodj/helm-docs/releases/v1.15.1)
+Autogenerated from chart metadata using [helm-docs v1.16.1](https://github.com/norwoodj/helm-docs/releases/v1.16.1)

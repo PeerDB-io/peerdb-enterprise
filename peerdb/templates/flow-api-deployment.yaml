@@ -43,7 +43,6 @@ spec:
       {{- include "pods.imagePullSecrets" (list $ "flowApi") | nindent 6 }}
       {{- include "pods.priorityClassName" (list $ "flowApi") | nindent 6 }}
 
-      {{- if eq (include "flowApi.migrations.enabled" .) "true" }}
       initContainers:
       - name: flow-api-migrate
         image: "{{ .Values.flowApi.image.repository }}:{{ .Values.flowApi.version | default .Values.peerdb.version }}"
@@ -58,7 +57,6 @@ spec:
         {{- with .Values.flowApi.resources }}
         resources: {{ toYaml . | nindent 10 }}
         {{- end }}
-      {{- end }}
 
       containers:
       - name: flow-api

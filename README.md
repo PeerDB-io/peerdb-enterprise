@@ -18,13 +18,12 @@ At PeerDB, we are building a fast, simple and the most cost effective way to str
 
 ## Overview
 
-PeerDB itself has 5 main services:
+PeerDB itself has 4 main services:
 
 1. `flow-worker`: The service that actually runs mirrors and does all the data movement. Written in Golang, source code [here](https://github.com/PeerDB-io/peerdb/tree/main/flow).
 2. `flow-snapshot-worker`: Helps `flow-worker` perform initial snapshot of mirrors. Needs to be available at all times during this phase of a mirror. Shares source code with `flow-worker`.
-3. `flow-api`: Hosts the gRPC API that actually creates and manages mirrors. `peerdb-ui` and `peerdb-server` depend on this. Shares source code with `flow-worker` and `flow-snapshot-worker`.
+3. `flow-api`: Hosts the gRPC API that actually creates and manages mirrors. `peerdb-ui` depends on this. Shares source code with `flow-worker` and `flow-snapshot-worker`.
 4. `peerdb-ui`: Intuitive web UI for interacting with peers and mirrors. Written in Next.js, source code [here](https://github.com/PeerDB-io/peerdb/tree/main/ui).
-5. `peerdb-server`: Postgres wire protocol compatible SQL query layer, allows creating peers and mirrors via `psql` and other Postgres tooling. Written in Rust, source code [here](https://github.com/PeerDB-io/peerdb/tree/main/nexus).
 
 For a more detailed overview of PeerDB's architecture, you can look [here](https://docs.peerdb.io/architecture). Aside from this, PeerDB needs a Postgres database to use as a "catalog" to store configuration, and [Temporal](https://temporal.io) for workflow orchestration. Both can either be cloud-based or self-hosted (self-hosted Temporal in turn needs Postgres too), and the charts can be configured according to your needs.
 
@@ -40,7 +39,6 @@ The sections below provide a quick way to get started with using the charts (lik
 ### Optional
 1. Golang (if you need to setup catalog manually)
 2. [k9s](https://github.com/derailed/k9s) for debugging
-3. `psql` if you need to interface with `peerdb-server`
 
 ## Setup Kubernetes Cluster
 
@@ -61,11 +59,11 @@ The sections below provide a quick way to get started with using the charts (lik
    1. Run `./install_catalog.sh`
    2. Run `./test_catalog.sh`
 5. [Install PeerDB](#install-peerdb)
-   1. [Update `.env` with `PEERDB_PASSWORD` and `PEERDB_UI_PASSWORD`](#setting-up-credentials-to-access-peerdb)
+   1. [Update `.env` with `PEERDB_UI_PASSWORD`](#setting-up-credentials-to-access-peerdb)
       1. Also generate a **new random string** for `PEERDB_UI_NEXTAUTH_SECRET` and set it in `.env`
    2. Run `./install_peerdb.sh` for the first time
    3. Set `PEERDB_UI_SERVICE_URL` in `.env` to the DNS/CNAME/IP of the LoadBalancer created and re-run `./install_peerdb.sh`
-      1. `kubectl get service peerdb-ui -n peerdb-ns` to get the external IP of the peerdb server, to get the `external_ip` of the PeerDB UI server. (Change the namespace here if you have set a different namespace)
+      1. `kubectl get service peerdb-ui -n peerdb-ns` to get the `external_ip` of the PeerDB UI server. (Change the namespace here if you have set a different namespace)
       2. Set the value to `PEERDB_UI_SERVICE_URL` in `.env` as `http://<external_ip>:3000`
    4. Re-run `./install_peerdb.sh` to update the service with the new DNS/CNAME/IP
 
@@ -110,7 +108,6 @@ Specific changes can be made to `values.customer.yaml` for both the `peerdb` and
 
 The following can be set in the `.env` to set up credentials to access PeerDB 
 ```
-PEERDB_PASSWORD=peerdb
 PEERDB_UI_PASSWORD=peerdb
 ```
 
@@ -129,7 +126,7 @@ PEERDB_UI_NEXTAUTH_SECRET=<Randomly-Generated-Secret-String>
     AUTHENTICATION_CREDENTIALS_PASSWORD=<password>
     ```
     This will disable `LoadBalancer` for both the services and instead create a LoadBalancer for the Authentication Proxy.
-2. Once Temporal and PeerDB are installed in the cluster, set/update DNS entries starting with `temporal.`, `peerdb.` and `peerdb-ui.` to point to the `LoadBalancer` IP of `authentication-proxy` service.
+2. Once Temporal and PeerDB are installed in the cluster, set/update DNS entries starting with `temporal.` and `peerdb-ui.` to point to the `LoadBalancer` IP of `authentication-proxy` service.
 3. Temporal and PeerDB UI can be accessed through the DNS names set in previous step.
 
 ## Setup Catalog (Not required for in-cluster catalog)
@@ -148,8 +145,7 @@ NOTE: Catalog can still be setup/upgraded via `./setup_postgres.sh` and `./setup
 ## Install PeerDB
 
 1. Run `./install_peerdb.sh` to install/upgrade peerdb on the kubernetes cluster.
-2. Run `kubectl get service peerdb-server -n ${PEERDB_K8S_NAMESPACE}` to get the external IP of the peerdb server.
-3. Validate that you are able to access temporal-web by:
+2. Validate that you are able to access temporal-web by:
    `kubectl port-forward -n ${TEMPORAL_K8S_NAMESPACE} services/${TEMPORAL_RELEASE_NAME}-web 8080:8080`
 
 ### Important Additional Steps

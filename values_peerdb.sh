@@ -50,8 +50,6 @@ temporal:
     enabled: ${TEMPORAL_DEPLOY_ENABLED}
 
 peerdb:
-  credentials:
-    password: "${PEERDB_PASSWORD}"
   version: "${PEERDB_VERSION}"
 
 peerdbUI:
