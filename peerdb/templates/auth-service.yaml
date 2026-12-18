@@ -16,9 +16,5 @@ spec:
       port: {{ .Values.authentication.service.port }}
       targetPort: {{ .Values.authentication.service.targetPort }}
       name: http
-    - protocol: TCP
-      port: {{ .Values.peerdb.service.port }}
-      targetPort: {{ .Values.peerdb.service.targetPort }}
-      name: peerdb
   type: {{ .Values.authentication.service.type }}
 {{- end -}}

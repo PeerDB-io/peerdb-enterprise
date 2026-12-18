@@ -38,8 +38,6 @@ spec:
           ports:
             - containerPort: {{ .Values.authentication.service.targetPort }}
               name: http
-            - containerPort: {{ .Values.peerdb.service.port }}
-              name: peerdb
           livenessProbe:
             exec:
               command:

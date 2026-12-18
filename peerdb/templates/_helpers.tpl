@@ -297,8 +297,8 @@ priorityClassName: {{ . }}
 Render a PodDisruptionBudget for a peerdb component.
 Usage: {{ include "peerdb.pdb" (dict "root" . "service" "flowApi" "component" "flow-api") }}
   root      — the top-level chart context (`$` or `.`)
-  service   — the values-key for the component (e.g. `flowApi`, `peerdb`, `flowSnapshotWorker`)
-  component — the component label / resource name (e.g. `flow-api`, `peerdb-server`)
+  service   — the values-key for the component (e.g. `flowApi`, `peerdbUI`, `flowSnapshotWorker`)
+  component — the component label / resource name (e.g. `flow-api`, `peerdb-ui`)
 Gated on `<service>.enabled` AND `<service>.pdb.enabled`.
 */}}
 {{- define "peerdb.pdb" -}}
@@ -348,8 +348,8 @@ topologySpreadConstraints:
 Render a Prometheus Operator PodMonitor for a peerdb component.
 Usage: {{ include "peerdb.podMonitor" (dict "root" . "service" "flowApi" "component" "flow-api") }}
   root      — the top-level chart context (`$` or `.`)
-  service   — the values-key for the component (e.g. `flowApi`, `peerdb`, `flowSnapshotWorker`)
-  component — the component label / resource name (e.g. `flow-api`, `peerdb-server`)
+  service   — the values-key for the component (e.g. `flowApi`, `peerdbUI`, `flowSnapshotWorker`)
+  component — the component label / resource name (e.g. `flow-api`, `peerdb-ui`)
 Gated on `<service>.enabled` AND `<service>.podMonitor.enabled`.
 Requires the `monitoring.coreos.com/v1` CRDs (Prometheus Operator).
 */}}
@@ -416,14 +416,4 @@ app.kubernetes.io/part-of: {{ .Chart.Name }}
 {{- define "component.labels" -}}
 app.kubernetes.io/component: {{ . }}
 app: {{ . }}
-{{- end -}}
-
-{{/*
-Catalog schema migrations moved from peerdb-server (refinery) to flow-api (goose) in PeerDB v0.37.6.
-Returns "true" when peerdb.version is v0.37.6 or newer (or the tag has no version), else "false".
-flow-api runs goose in an init container when "true"; peerdb-server runs refinery when "false".
-*/}}
-{{- define "flowApi.migrations.enabled" -}}
-{{- $semver := regexFind "[0-9]+\\.[0-9]+\\.[0-9]+" (toString .Values.peerdb.version) -}}
-{{- if and $semver (semverCompare "< 0.37.6" $semver) -}}false{{- else -}}true{{- end -}}
 {{- end -}}
